@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ArrowRight,
+  ExternalLink,
   Pause,
   Play,
 } from 'lucide-react';
@@ -164,20 +165,44 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
 
           {/* EarthShare Flat Rounded-md Action Buttons */}
           <div className="flex flex-wrap items-center gap-4 pt-3">
-            <Link
-              href={currentSlide.primaryCta.href}
-              className="px-7 py-3.5 rounded-md bg-earth-yellow hover:bg-[#FFE033] text-earth-dark font-bold text-sm transition-all duration-200 shadow-sm flex items-center gap-2"
-            >
-              <span>{currentSlide.primaryCta.text}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            {currentSlide.primaryCta.href.startsWith('http') ? (
+              <a
+                href={currentSlide.primaryCta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-7 py-3.5 rounded-md bg-earth-yellow hover:bg-[#FFE033] text-earth-dark font-bold text-sm transition-all duration-200 shadow-sm flex items-center gap-2"
+              >
+                <span>{currentSlide.primaryCta.text}</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            ) : (
+              <Link
+                href={currentSlide.primaryCta.href}
+                className="px-7 py-3.5 rounded-md bg-earth-yellow hover:bg-[#FFE033] text-earth-dark font-bold text-sm transition-all duration-200 shadow-sm flex items-center gap-2"
+              >
+                <span>{currentSlide.primaryCta.text}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            )}
 
-            <Link
-              href={currentSlide.secondaryCta.href}
-              className="px-6 py-3.5 rounded-md border border-white/70 hover:border-white hover:bg-white hover:text-earth-dark text-white font-semibold text-sm transition-all duration-200"
-            >
-              <span>{currentSlide.secondaryCta.text}</span>
-            </Link>
+            {currentSlide.secondaryCta.href.startsWith('http') ? (
+              <a
+                href={currentSlide.secondaryCta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3.5 rounded-md border border-white/70 hover:border-white hover:bg-white hover:text-earth-dark text-white font-semibold text-sm transition-all duration-200 flex items-center gap-2"
+              >
+                <span>{currentSlide.secondaryCta.text}</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            ) : (
+              <Link
+                href={currentSlide.secondaryCta.href}
+                className="px-6 py-3.5 rounded-md border border-white/70 hover:border-white hover:bg-white hover:text-earth-dark text-white font-semibold text-sm transition-all duration-200"
+              >
+                <span>{currentSlide.secondaryCta.text}</span>
+              </Link>
+            )}
           </div>
 
         </div>

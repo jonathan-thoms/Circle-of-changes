@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2, ArrowRight, Building, User, Mail, Phone, HeartHandshake, Trophy } from 'lucide-react';
+import { CheckCircle2, ArrowRight, ExternalLink, Calendar, MapPin, Trophy } from 'lucide-react';
+import { RACE_SIGNUP_URL } from '@/lib/constants';
 
 export default function SponsorPledgeForm() {
   const [activeMode, setActiveMode] = useState<'sponsor' | 'runner'>('sponsor');
@@ -11,12 +12,8 @@ export default function SponsorPledgeForm() {
     contactName: '',
     email: '',
     phone: '',
-    sponsorshipTier: 'Gold Sponsor — $5,000 (10 Entries)',
+    sponsorshipTier: 'Gold Sponsor — $5,000 (Two Available • 10 Entries)',
     notes: '',
-    // Runner mode fields
-    runnerName: '',
-    runnerEmail: '',
-    recyclingPledge: '10 lbs Bottle Caps (Receives Eco-Tee)',
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -28,7 +25,7 @@ export default function SponsorPledgeForm() {
     <section className="py-24 bg-deep-ocean text-white relative overflow-hidden" id="sponsor-pledge-form">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
+
           {/* Left Column: Vision & Contact (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
             <div className="text-xs font-semibold uppercase tracking-widest text-sky-renewal">
@@ -68,45 +65,41 @@ export default function SponsorPledgeForm() {
           {/* Right Column: EarthShare Yellow-Outlined Form (7 Cols) */}
           <div className="lg:col-span-7">
             <div className="border-2 border-earth-yellow rounded-2xl p-8 sm:p-10 bg-deep-ocean/90 backdrop-blur-md shadow-2xl space-y-6">
-              
+
               {/* Form Mode Toggle */}
               <div className="flex items-center gap-2 border-b border-white/20 pb-4">
                 <button
                   type="button"
                   onClick={() => { setActiveMode('sponsor'); setSubmitted(false); }}
-                  className={`px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                    activeMode === 'sponsor'
+                  className={`px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${activeMode === 'sponsor'
                       ? 'bg-earth-yellow text-earth-dark'
                       : 'bg-white/10 text-white hover:bg-white/20'
-                  }`}
+                    }`}
                 >
                   Corporate / Sponsor Pledge
                 </button>
                 <button
                   type="button"
                   onClick={() => { setActiveMode('runner'); setSubmitted(false); }}
-                  className={`px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                    activeMode === 'runner'
+                  className={`px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${activeMode === 'runner'
                       ? 'bg-earth-yellow text-earth-dark'
                       : 'bg-white/10 text-white hover:bg-white/20'
-                  }`}
+                    }`}
                 >
                   Individual Runner Entry
                 </button>
               </div>
 
-              {submitted ? (
+              {submitted && activeMode === 'sponsor' ? (
                 <div className="p-8 rounded-xl bg-white text-earth-dark text-center space-y-4">
                   <div className="w-12 h-12 rounded-full bg-impact-green text-white mx-auto flex items-center justify-center">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
                   <h4 className="text-2xl font-bold font-poppins text-earth-dark">
-                    {activeMode === 'sponsor' ? 'Sponsorship Pledge Received!' : 'Registration Confirmed!'}
+                    Sponsorship Pledge Received!
                   </h4>
                   <p className="text-sm text-charcoal-ink/80 leading-relaxed max-w-md mx-auto">
-                    {activeMode === 'sponsor'
-                      ? `Thank you, ${formData.contactName || formData.companyName}. Our race coordinator will contact you at ${formData.email} to confirm logo deliverables, signage specs, and complimentary runner promo codes.`
-                      : `Thank you, ${formData.runnerName}. Your race entry and pledge of ${formData.recyclingPledge} have been secured for April 17, 2027 at Fair Park in Dallas, Texas.`}
+                    Thank you, {formData.contactName || formData.companyName}. Our race coordinator will contact you at {formData.email} to confirm logo deliverables, signage specs, and complimentary runner promo codes.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
@@ -242,60 +235,68 @@ export default function SponsorPledgeForm() {
                   </button>
                 </form>
               ) : (
-                /* Individual Runner Form */
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-white/90 mb-1">
-                      Runner Full Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.runnerName}
-                      onChange={(e) => setFormData({ ...formData, runnerName: e.target.value })}
-                      placeholder="Alex Morgan"
-                      className="w-full px-3.5 py-2.5 rounded-md bg-white text-earth-dark text-sm placeholder-charcoal-ink/50 focus:outline-none focus:ring-2 focus:ring-earth-yellow"
-                    />
+                /* Official RunSignup Runner Registration */
+                <div className="space-y-6">
+                  <div className="space-y-2">
+                    <div className="text-xs font-bold uppercase tracking-widest text-sky-renewal">
+                      Official Registration Portal
+                    </div>
+                    <h3 className="text-2xl font-extrabold font-poppins text-white">
+                      Register for the Race for Recycling 5K
+                    </h3>
+                    <p className="text-sm text-sand-beige/90 leading-relaxed">
+                      Individual runner, walker, and virtual registrations are processed directly through our official RunSignup page.
+                    </p>
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-white/90 mb-1">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.runnerEmail}
-                      onChange={(e) => setFormData({ ...formData, runnerEmail: e.target.value })}
-                      placeholder="alex@example.com"
-                      className="w-full px-3.5 py-2.5 rounded-md bg-white text-earth-dark text-sm placeholder-charcoal-ink/50 focus:outline-none focus:ring-2 focus:ring-earth-yellow"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div className="p-3.5 rounded-xl bg-white/10 border border-white/15 flex items-center gap-3">
+                      <Calendar className="w-4 h-4 text-earth-yellow flex-shrink-0" />
+                      <div>
+                        <div className="font-bold text-white">April 17, 2027</div>
+                        <div className="text-sand-beige/80">Race Day</div>
+                      </div>
+                    </div>
+                    <div className="p-3.5 rounded-xl bg-white/10 border border-white/15 flex items-center gap-3">
+                      <MapPin className="w-4 h-4 text-earth-yellow flex-shrink-0" />
+                      <div>
+                        <div className="font-bold text-white">Fair Park, Dallas, TX</div>
+                        <div className="text-sand-beige/80">In-Person &amp; Virtual</div>
+                      </div>
+                    </div>
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-white/90 mb-1">
-                      Recycling Pledge at Race Check-in
-                    </label>
-                    <select
-                      value={formData.recyclingPledge}
-                      onChange={(e) => setFormData({ ...formData, recyclingPledge: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-md bg-white text-earth-dark text-sm focus:outline-none focus:ring-2 focus:ring-earth-yellow"
-                    >
-                      <option value="5 lbs Bottle Caps / Clean Plastics">5 lbs Bottle Caps / Clean Plastics</option>
-                      <option value="10 lbs Bottle Caps (Receives Eco-Tee)">10 lbs Bottle Caps (Receives Eco-Tee)</option>
-                      <option value="25 lbs Community Drive Champion">25 lbs Community Drive Champion</option>
-                      <option value="Virtual Runner (Pledge Virtual Challenge)">Virtual Runner (Pledge Virtual Challenge)</option>
-                    </select>
+                  <div className="p-4 rounded-xl bg-white/10 border border-white/15 space-y-2">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-earth-yellow">
+                      <Trophy className="w-3.5 h-3.5" />
+                      <span>Available Events on RunSignup</span>
+                    </div>
+                    <ul className="space-y-1.5 text-sm text-white/95">
+                      <li className="flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-earth-yellow flex-shrink-0" />
+                        <span>5K Road Race (Timed Run / Walk)</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-earth-yellow flex-shrink-0" />
+                        <span>1-Mile Family Fun Run &amp; Walk</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-earth-yellow flex-shrink-0" />
+                        <span>Virtual Race Option</span>
+                      </li>
+                    </ul>
                   </div>
 
-                  <button
-                    type="submit"
-                    className="w-full py-3.5 px-6 rounded-md bg-earth-yellow hover:bg-[#FFE033] text-earth-dark font-bold text-sm uppercase tracking-wider transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm mt-2"
+                  <a
+                    href={RACE_SIGNUP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3.5 px-6 rounded-md bg-earth-yellow hover:bg-[#FFE033] text-earth-dark font-bold text-sm uppercase tracking-wider transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                   >
-                    <span>Complete Runner Registration</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </form>
+                    <span>Register Now on RunSignup</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                </div>
               )}
 
               <div className="text-center text-xs text-sand-beige/70 pt-2">

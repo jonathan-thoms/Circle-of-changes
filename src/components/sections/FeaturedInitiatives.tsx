@@ -172,7 +172,7 @@ export default function FeaturedInitiatives({
                     {item.impactStat}
                   </div>
                   <Link
-                    href="/about"
+                    href={item.ctaHref || '/about'}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-earth-teal hover:text-earth-dark transition"
                   >
                     <span>{item.ctaText}</span>

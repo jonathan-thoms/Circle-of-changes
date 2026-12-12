@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import { Calendar, MapPin, Recycle, Trophy, ArrowRight, Award, Users } from 'lucide-react';
+import { Calendar, MapPin, Recycle, Trophy, ArrowRight, ExternalLink } from 'lucide-react';
+import { RACE_SIGNUP_URL } from '@/lib/constants';
 
 export default function RaceHero() {
   return (
@@ -45,18 +45,21 @@ export default function RaceHero() {
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
-                href="#sponsorship-packages"
+                href={RACE_SIGNUP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-7 py-3.5 rounded-md bg-earth-yellow hover:bg-[#FFE033] text-earth-dark font-bold text-sm transition-all duration-200 shadow-sm flex items-center gap-2 cursor-pointer"
               >
-                <span>Explore Sponsorship Packages</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Register on RunSignup</span>
+                <ExternalLink className="w-4 h-4" />
               </a>
 
               <a
-                href="#sponsor-pledge-form"
-                className="px-6 py-3.5 rounded-md border border-white/70 hover:border-white hover:bg-white hover:text-earth-dark text-white font-semibold text-sm transition-all duration-200 cursor-pointer"
+                href="#sponsorship-packages"
+                className="px-6 py-3.5 rounded-md border border-white/70 hover:border-white hover:bg-white hover:text-earth-dark text-white font-semibold text-sm transition-all duration-200 flex items-center gap-2 cursor-pointer"
               >
-                <span>Sponsor or Register</span>
+                <span>Explore Sponsorship Packages</span>
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
 

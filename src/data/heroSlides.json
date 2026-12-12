@@ -65,12 +65,12 @@
     "title": "Lace Up for the Annual Race for Recycling 5K",
     "description": "Join thousands of runners and eco-advocates turning athletic miles into local plastic collection and community cleanups.",
     "primaryCta": {
-      "text": "Race 5K & Sponsors",
-      "href": "/race-for-recycling-5k"
+      "text": "Register for 5K",
+      "href": "https://runsignup.com/Race/TX/Dallas/RaceForRecycling5KForThePlanet"
     },
     "secondaryCta": {
-      "text": "Sponsorship Levels",
-      "href": "/race-for-recycling-5k#sponsorship-packages"
+      "text": "Event & Sponsorships",
+      "href": "/race-for-recycling-5k"
     },
     "statBadge": {
       "value": "1,200+ Runners",

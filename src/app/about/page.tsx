@@ -7,8 +7,10 @@ import {
   ShieldCheck,
   Users,
   ArrowRight,
+  ExternalLink,
 } from 'lucide-react';
 import { getPartnerEcosystem } from '@/lib/api';
+import { RACE_SIGNUP_URL } from '@/lib/constants';
 import ImpactCConcept from '@/components/about/ImpactCConcept';
 import PartnerEcosystem from '@/components/about/PartnerEcosystem';
 
@@ -186,12 +188,15 @@ export default async function AboutPage() {
             Whether you are a school looking to place a Buddy Bench, a runner gearing up for the 5K, or a partner non-profit—connect with us today.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <Link
-              href="/#race-callout"
-              className="px-7 py-3.5 rounded-md bg-earth-yellow hover:bg-[#FFE033] text-earth-dark font-bold text-sm uppercase tracking-wider transition-colors duration-200"
+            <a
+              href={RACE_SIGNUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-7 py-3.5 rounded-md bg-earth-yellow hover:bg-[#FFE033] text-earth-dark font-bold text-sm uppercase tracking-wider transition-colors duration-200 inline-flex items-center gap-2"
             >
               <span>Register for 5K Race</span>
-            </Link>
+              <ExternalLink className="w-4 h-4" />
+            </a>
             <Link
               href="/"
               className="px-7 py-3.5 rounded-md border border-white/70 hover:border-white hover:bg-white hover:text-earth-dark text-white font-semibold text-sm uppercase tracking-wider transition-colors duration-200"
